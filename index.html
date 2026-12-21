@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backslash — Autocomplete for Excel</title>
+<meta name="description" content="Backslash is an AI autocomplete for Excel, built for finance professionals. It suggests the next cells, formulas and fixes as you work. Press Tab to accept.">
+<style>
+  :root {
+    --bg: #fbfaf7; --ink: #16181d; --muted: #5d6470; --line: #dfe2e7;
+    --sheet: #ffffff; --head: #f1f3f5; --ghost: #9aa1ad; --accent: #1f7a4d;
+    --del-bg: #fde8e8; --del-ink: #b23b3b; --key: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101215; --ink: #eceef1; --muted: #9aa1ad; --line: #2a2e35;
+      --sheet: #16191d; --head: #1d2126; --ghost: #6b7380; --accent: #5ec48f;
+      --del-bg: #3a1f22; --del-ink: #f09a9a; --key: #1d2126;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .logo { font: 600 19px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: -0.01em; }
+  .logo span { color: var(--accent); }
+  .tag { font-size: 14px; color: var(--muted); }
+  h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.04; letter-spacing: -0.03em; margin: 56px 0 18px; }
+  .lede { font-size: clamp(18px, 2.4vw, 21px); color: var(--muted); max-width: 34em; margin: 0 0 40px; }
+  kbd {
+    font: 600 0.82em/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--key); border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 6px; padding: 3px 7px; color: var(--ink); white-space: nowrap;
+  }
+
+  /* Spreadsheet illustration */
+  .sheet {
+    background: var(--sheet); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.06);
+  }
+  .sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+  .sheet th, .sheet td { border: 1px solid var(--line); padding: 8px 12px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet th { background: var(--head); color: var(--muted); font-weight: 500; font-size: 13px; text-align: center; }
+  .sheet th.corner, .sheet th.row { width: 44px; }
+  .sheet td.label { text-align: left; }
+  .sheet tr > :first-child { border-left: 0; } .sheet tr > :last-child { border-right: 0; }
+  .sheet tr:first-child > * { border-top: 0; } .sheet tr:last-child > * { border-bottom: 0; }
+  .ghost { color: var(--ghost); font-style: italic; }
+  .active { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .del { background: var(--del-bg); color: var(--del-ink); text-decoration: line-through; }
+  .caption { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin: 14px 2px 0; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
+
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 72px 0 0; }
+  .points h2 { font-size: 17px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .points p { margin: 0; color: var(--muted); font-size: 16px; }
+  @media (max-width: 720px) {
+    .points { grid-template-columns: 1fr; gap: 22px; margin-top: 48px; }
+    .hide-sm { display: none; }
+    h1 { margin-top: 32px; }
+  }
+  .status { margin: 72px 0 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 10px; }
+  .status strong { display: block; margin-bottom: 2px; }
+  .status span { color: var(--muted); }
+  footer { margin: 64px 0 40px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span>\</span>backslash</div>
+    <div class="tag">Autocomplete for Excel</div>
+  </header>
+
+  <main>
+    <h1>Excel that finishes<br>your thought.</h1>
+    <p class="lede">Backslash is an AI autocomplete for Excel, built for finance professionals. It suggests the next cells, formulas and fixes as you work. Press <kbd>Tab</kbd> to accept.</p>
+
+    <div class="sheet" role="img" aria-label="A spreadsheet where Backslash suggests the remaining growth formulas in grey and marks a stray value for removal">
+      <table>
+        <tr><th class="corner"></th><th>A</th><th>B</th><th>C</th><th class="hide-sm">D</th><th class="hide-sm">E</th></tr>
+        <tr><th class="row">1</th><td class="label">($ in millions)</td><td>FY24</td><td>FY25</td><td class="hide-sm">FY26E</td><td class="hide-sm">FY27E</td></tr>
+        <tr><th class="row">2</th><td class="label">Revenue</td><td>412.0</td><td>468.3</td><td class="hide-sm">529.1</td><td class="hide-sm">592.6</td></tr>
+        <tr><th class="row">3</th><td class="label">% growth</td><td></td><td>=C2/B2-1</td><td class="hide-sm ghost active">=D2/C2-1</td><td class="hide-sm ghost">=E2/D2-1</td></tr>
+        <tr><th class="row">4</th><td class="label">Gross profit</td><td>251.3</td><td>290.3</td><td class="hide-sm">333.3</td><td class="hide-sm">379.3</td></tr>
+        <tr><th class="row">5</th><td class="label">% margin</td><td>=B4/B2</td><td>=C4/C2</td><td class="hide-sm ghost">=D4/D2</td><td class="hide-sm del">0.61</td></tr>
+      </table>
+    </div>
+    <div class="caption">
+      <span><span class="swatch" style="background:var(--ghost)"></span>Grey text is a suggestion. Nothing changes until you accept it.</span>
+      <span><span class="swatch" style="background:var(--del-ink)"></span>Red marks a value Backslash would remove or replace.</span>
+    </div>
+
+    <section class="points">
+      <div>
+        <h2>Inside Excel</h2>
+        <p>A native add-in for Excel on Windows. Your workbooks, shortcuts and data plugins stay exactly as they are.</p>
+      </div>
+      <div>
+        <h2>Small, fast, predictable</h2>
+        <p>It handles the pattern work: dragging a formula across, filling a schedule, fixing the one cell that breaks the row.</p>
+      </div>
+      <div>
+        <h2>You stay in control</h2>
+        <p>Every suggestion is shown before it is applied. <kbd>Tab</kbd> accepts it; keep typing and it gets out of the way.</p>
+      </div>
+    </section>
+
+    <div class="status">
+      <strong>Early access opens January 2027.</strong>
+      <span>Backslash is in active development.</span>
+    </div>
+  </main>
+
+  <footer>© 2026 Backslash</footer>
+</div>
+</body>
+</html>
